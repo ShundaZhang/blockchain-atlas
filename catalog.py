@@ -44,5 +44,10 @@ TOOLS=[
 ('bis-money','BIS · monetary-system perspective','https://www.bis.org/publ/arpdf/ar2025e3.htm','ideas','How does an institutional view evaluate money and tokenization?','机构视角如何评价货币与代币化？','Read as one explicit institutional perspective, alongside permissionless-system proposals.','作为明确的机构视角，与无需许可系统提案对照阅读。')]
 from scaling_sources import TOOLS as SCALING_TOOLS
 TOOLS.extend(SCALING_TOOLS)
+TOOLS.extend([
+('pq-coin','ShundaZhang · pq-coin','https://github.com/ShundaZhang/pq-coin','projects','Read a personal educational chain using ML-DSA-44, SHA-256 PoW and local PQ test coins.','阅读使用 ML-DSA-44、SHA-256 PoW 与本地 PQ 测试币的个人教学链。','Local experiment, not a public P2P mainnet or an Ethereum PQ token.','本地实验，不是公开 P2P 主网或以太坊 PQ 代币。'),
+('pq-coin-local','pq-coin · Local guide','https://github.com/ShundaZhang/pq-coin/blob/main/docs/LOCAL.md','projects','Follow local ledger behavior, manual verification and version boundaries.','阅读本地账本行为、手动验证与版本边界。','Use test keys only; this website has not rerun the project.','仅使用测试密钥；本站未重新运行该项目。'),
+('pq-coin-sepolia','pq-coin · Sepolia guide','https://github.com/ShundaZhang/pq-coin/blob/main/docs/SEPOLIA.md','projects','Inspect the separate checkpoint and test-ETH escrow deployment checklist.','检查独立检查点与测试 ETH 托管合约的部署清单。','Guide, not proof of deployment; no PQ minting or on-chain ML-DSA verification.','指南不等于已部署；不铸造 PQ，也不在链上验证 ML-DSA。'),
+])
 SOURCES={ident:(name,name,url,group) for ident,name,url,group,*_ in TOOLS}
-GROUPS={'bitcoin':('Bitcoin','Bitcoin'),'ethereum':('Ethereum & consensus','Ethereum 与共识'),'standards':('Protocol standards','协议标准'),'contracts':('Solidity & contracts','Solidity 与合约'),'tools':('Development tools','开发工具'),'stablecoins':('Stablecoins & issuers','稳定币与发行方'),'defi':('DeFi','DeFi'),'security':('Security','安全'),'scaling':('Scaling & bridges','扩容与桥'),'ideas':('Money, governance & Web3','货币、治理与 Web3')}
+GROUPS={'projects':('Personal projects','个人项目'),'bitcoin':('Bitcoin','Bitcoin'),'ethereum':('Ethereum & consensus','Ethereum 与共识'),'standards':('Protocol standards','协议标准'),'contracts':('Solidity & contracts','Solidity 与合约'),'tools':('Development tools','开发工具'),'stablecoins':('Stablecoins & issuers','稳定币与发行方'),'defi':('DeFi','DeFi'),'security':('Security','安全'),'scaling':('Scaling & bridges','扩容与桥'),'ideas':('Money, governance & Web3','货币、治理与 Web3')}

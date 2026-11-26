@@ -51,3 +51,18 @@ with zipfile.ZipFile(ROOT/'examples.zip') as z:
         assert z.read(name)==(ROOT/'examples'/relative).read_bytes(),('zip content mismatch',name)
     assert len(z.namelist())==10
 print('PASS: downloadable project matches source and excludes dependency folders')
+
+# The personal project is introduced without implying a live token or bridge.
+from pq_coin_project import REPO as PQ_REPO, REVIEW_COMMIT
+for lang in ('en','zh'):
+    suffix='.zh' if lang=='zh' else ''
+    home=(ROOT/f'index{suffix}.html').read_text()
+    practice=(ROOT/f'practice{suffix}.html').read_text()
+    crypto=(ROOT/f'cryptography{suffix}.html').read_text()
+    assert 'id="pq-coin"' in home and 'id="pq-coin"' in practice
+    assert f'practice{suffix}.html#pq-coin' in home and f'practice{suffix}.html#pq-coin' in crypto
+    assert PQ_REPO in home and PQ_REPO in practice
+    assert all(x in practice for x in ['ML-DSA-44','SHA-256','1,000,000','PqcCheckpoint','TimedHashlockEscrow',REVIEW_COMMIT])
+    assert all('/Users/' not in s and '/var/folders/' not in s for s in (home,practice,crypto))
+    for page in ('tools','sources'):assert PQ_REPO in (ROOT/f'{page}{suffix}.html').read_text()
+print('PASS: bilingual pq-coin entry, project details, crypto/resource links and pinned source attribution')

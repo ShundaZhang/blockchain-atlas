@@ -39,3 +39,7 @@ The [runnable project](examples/README.md) compiles using solc 0.8.30 and execut
 Reviewed **1 October 2026**. Protocol rules, product interfaces, issuer support and testnets can change. Compiler/library versions are pinned for reproducibility and are not claimed to be the latest. A working link does not guarantee access from all networks or accounts.
 
 Content, diagrams, browser models and example contracts are original. OpenZeppelin is imported as an upstream MIT-licensed dependency; its source is not mirrored into the atlas. Educational examples are not a financial product, audited production protocol or recommendation to buy an asset.
+
+## Personal project: pq-coin
+
+The overview links to a bilingual project introduction in `practice.html#pq-coin`; the cryptography chapter and searchable resource directory also link to [ShundaZhang/pq-coin](https://github.com/ShundaZhang/pq-coin). `pq_coin_project.py` keeps the introduction and the reviewed public source commit together. Project information was checked on 26 November 2026; this does not re-date all protocol lessons. The atlas distinguishes local ML-DSA-44 / PoW ledger behavior from independent EVM checkpoint and test-ETH escrow examples. No project execution, asset transfer or contract deployment was performed for this site update.

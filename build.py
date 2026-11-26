@@ -3,6 +3,7 @@ from common import *
 from content import DESCRIPTIONS
 from catalog import TOOLS,GROUPS
 import zipfile
+from pq_coin_project import project_overview, project_section, project_pointer
 DIAGRAM_COUNT=sum(bool(row[5]) for page in PAGES for row in chapter(page,'en'))
 
 def overview(lang):
@@ -15,6 +16,7 @@ def overview(lang):
     grid='<div class="topic-grid">'+''.join(f'<a class="topic-card" href="{href(page,lang)}"><span class="eyebrow">{i:02} / FIELD NOTES</span><h3>{NAV[lang][i]}</h3><p>{desc[1 if lang=="zh" else 0]}</p></a>' for i,(page,desc) in enumerate(zip(PAGES[1:],DESCRIPTIONS),1))+'</div>'
     body+=section('02 / CHAPTERS',t('Choose a protocol, idea or practical question','选择协议、理念或实践问题'),t('A technical and ideological learning map. Read sequentially or start with the practical question you need.','涵盖技术及理念全景，可以顺序阅读，也可从具体实践问题进入。'),grid,'chapters')
     body+=section('03 / PRACTICE',t('Two contracts and three mechanism labs','两个合约与三项机制练习'),t('Keep concrete evidence of what the code and rules do.','保留代码及规则实际行为的具体证据。'),cards([('SOLIDITY',t('MessageBoard','MessageBoard'),t('Public state, owner-only mutation, an event and a rejected caller.','公开状态、所有者修改、事件及拒绝调用者。')),('ERC-20',t('StudyToken','StudyToken'),t('Fixed supply, transfer, approval and transferFrom without a sale or mint administrator.','固定供应、转账、授权及 transferFrom，无销售或增发管理员。')),('LABS',t('Mechanisms you can inspect','可以观察的机制'),t('Hash links, ordinary allowances and a constant-product AMM quote.','哈希链接、普通授权额度与恒定乘积 AMM 报价。')),('DOWNLOAD',t('A reproducible local project','可复现本地项目'),t('Pinned dependencies, compiler settings, real EVM tests and a complete deployment demo.','固定依赖、编译设置、真实 EVM 测试及完整部署演示。'))]),'practice')
+    body+=project_overview(lang)
     body+=callout(t('Engineering examples, with explicit scope','具有明确范围的工程示例'),t('Reviewed 1 Oct 2026. No live prices, wallet connection or real-fund transactions are part of this website. The STUDY example creates neither backing nor liquidity. Product interfaces and supported networks can change; code dependencies are pinned for reproduction.','复核于 2026 年 10 月 1 日。本站不提供实时价格、钱包连接或真实资金交易。STUDY 示例不会创建担保或流动性。产品界面与网络支持会变，代码依赖固定以便复现。'))
     return body+'</div>'
 
@@ -22,9 +24,12 @@ def chapter_page(page,lang):
     t=lambda en,zh:pick(lang,en,zh)
     rows=chapter(page,lang);idx=PAGES.index(page)
     anchors=[(r[0],r[1]) for r in rows]
+    if page=='practice':anchors.append(('pq-coin','pq-coin'))
     if page=='scaling':anchors=[('rollups','Ethereum L2'),('lightning',t('Bitcoin Lightning','Bitcoin 闪电网络')),('bridges',t('Bridges & intents','桥与意图')),('updates',t('Recent developments','近期动向')),('dimensions',t('Ecosystem impact','生态影响'))]
     body=hero(lang,page,NAV[lang][idx]+'<br><em>'+t('Rules into practice','从规则到实践')+'</em>',DESCRIPTIONS[idx-1][1 if lang=='zh' else 0],anchors)+'<div class="reading wrap">'
     for i,(ident,title,intro,content,refs,viz) in enumerate(rows,1):body+=section(f'{i:02} / FIELD NOTES',title,intro,(diagram(viz,lang) if viz else '')+content+(cite(lang,*refs) if refs else ''),ident)
+    if page=='practice':body+=project_section(lang)
+    if page=='cryptography':body+=project_pointer(lang)
     if page in ('bitcoin','ethereum','ideas'):
         anchor='lightning' if page=='bitcoin' else 'rollups' if page=='ethereum' else 'updates'
         body+='<p class="references"><a href="'+href('scaling',lang,anchor)+'">'+t('Continue: L2, Lightning and recent Web3 developments →','继续阅读：L2、闪电网络及近期 Web3 动向 →')+'</a></p>'
