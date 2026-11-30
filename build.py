@@ -25,7 +25,7 @@ def chapter_page(page,lang):
     rows=chapter(page,lang);idx=PAGES.index(page)
     anchors=[(r[0],r[1]) for r in rows]
     if page=='practice':anchors.append(('pq-coin','pq-coin'))
-    if page=='scaling':anchors=[('rollups','Ethereum L2'),('lightning',t('Bitcoin Lightning','Bitcoin 闪电网络')),('bridges',t('Bridges & intents','桥与意图')),('updates',t('Recent developments','近期动向')),('dimensions',t('Ecosystem impact','生态影响'))]
+    if page=='scaling':anchors=[('l1-l2',t('L1 / L2 definitions','L1 / L2 定义')),('rollups','Ethereum L2'),('lightning',t('Bitcoin Lightning','Bitcoin 闪电网络')),('bridges',t('Bridges & intents','桥与意图')),('updates',t('Recent developments','近期动向')),('dimensions',t('Ecosystem impact','生态影响'))]
     body=hero(lang,page,NAV[lang][idx]+'<br><em>'+t('Rules into practice','从规则到实践')+'</em>',DESCRIPTIONS[idx-1][1 if lang=='zh' else 0],anchors)+'<div class="reading wrap">'
     for i,(ident,title,intro,content,refs,viz) in enumerate(rows,1):body+=section(f'{i:02} / FIELD NOTES',title,intro,(diagram(viz,lang) if viz else '')+content+(cite(lang,*refs) if refs else ''),ident)
     if page=='practice':body+=project_section(lang)

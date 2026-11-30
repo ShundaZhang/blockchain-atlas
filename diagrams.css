@@ -23,3 +23,14 @@
 
 /* Public teaching balances, labelled in text as well as color. */
 .channel-balance{display:flex;width:100%;min-height:76px;border-radius:8px;overflow:hidden;border:1px solid #829caf}.channel-balance>span{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#eaf1f7;color:#22374a;text-align:center;font:600 12px/1.7 ui-monospace,monospace;min-width:0;overflow-wrap:anywhere;padding:9px 3px}.channel-balance>span+span{background:#f5e3bd;border-left:1px solid #b99061}.knowledge-viz .channel-balance{box-sizing:border-box}
+
+/* Foundations diagrams: readable labels, local scrolling, no cropped trees. */
+.foundation-viz strong{font-size:16px}.foundation-viz small{font-size:14px}
+.foundation-viz figcaption{font-size:14px}.foundation-viz .viz-zone-label,.foundation-viz .viz-lane-label{font-size:13px}
+.foundation-viz .viz-message{font-size:15px}.foundation-viz .viz-self{font-size:14px}
+.foundation-viz .viz-strip,.foundation-viz .viz-scroll-hint{font-size:14px}
+.foundation-viz .viz-message-row{min-height:100px}
+.foundation-svg-scroll{max-width:100%;overflow-x:auto;padding:4px 0 12px}
+.foundation-tree{display:block;width:100%;min-width:760px;height:auto}
+.foundation-steps li{margin:16px 0;line-height:1.85}
+#fabric-datahash p{overflow-wrap:anywhere}

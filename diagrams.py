@@ -3,6 +3,9 @@ from diagram_core import node,arrow,flow,frame
 from catalog import SOURCES
 
 def diagram(ident,lang):
+    if ident.startswith('foundation-'):
+        from foundations_diagrams import diagram as foundations_diagram
+        return foundations_diagram(ident,lang)
     if ident in ('scaling','scale-proofs','ln-channel','ln-htlc','scale-updates'):
         from scaling_diagrams import diagram as scaling_diagram
         return scaling_diagram(ident,lang)

@@ -49,5 +49,7 @@ TOOLS.extend([
 ('pq-coin-local','pq-coin · Local guide','https://github.com/ShundaZhang/pq-coin/blob/main/docs/LOCAL.md','projects','Follow local ledger behavior, manual verification and version boundaries.','阅读本地账本行为、手动验证与版本边界。','Use test keys only; this website has not rerun the project.','仅使用测试密钥；本站未重新运行该项目。'),
 ('pq-coin-sepolia','pq-coin · Sepolia guide','https://github.com/ShundaZhang/pq-coin/blob/main/docs/SEPOLIA.md','projects','Inspect the separate checkpoint and test-ETH escrow deployment checklist.','检查独立检查点与测试 ETH 托管合约的部署清单。','Guide, not proof of deployment; no PQ minting or on-chain ML-DSA verification.','指南不等于已部署；不铸造 PQ，也不在链上验证 ML-DSA。'),
 ])
+from foundations_content import TOOLS as FOUNDATION_TOOLS
+TOOLS.extend(FOUNDATION_TOOLS)
 SOURCES={ident:(name,name,url,group) for ident,name,url,group,*_ in TOOLS}
 GROUPS={'projects':('Personal projects','个人项目'),'bitcoin':('Bitcoin','Bitcoin'),'ethereum':('Ethereum & consensus','Ethereum 与共识'),'standards':('Protocol standards','协议标准'),'contracts':('Solidity & contracts','Solidity 与合约'),'tools':('Development tools','开发工具'),'stablecoins':('Stablecoins & issuers','稳定币与发行方'),'defi':('DeFi','DeFi'),'security':('Security','安全'),'scaling':('Scaling & bridges','扩容与桥'),'ideas':('Money, governance & Web3','货币、治理与 Web3')}
