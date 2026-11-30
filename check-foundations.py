@@ -74,3 +74,19 @@ assert H(b'next block'+new[0])!=old[1]  # the retained next block no longer matc
 file=b'public teaching report';digest=H(file)
 assert H(file)==digest and H(file+b' altered')!=digest
 print('PASS: 13 accessible native MathML formulas/language; toy balances, chain changes and file-anchor comparisons')
+
+# Definitions must be prominent, anchored, bilingual and separate from implementations.
+from content import chapter as lessons
+for lang,suffix in (('en',''),('zh','.zh')):
+ html=(ROOT/f'scaling{suffix}.html').read_text()
+ for anchor in ('layer-1','layer-2','rollup-definition','payment-channel-definition','lightning-definition','sidechain-definition','validium-definition','bridge-definition','data-availability-definition'):
+  assert f'id="{anchor}"' in html,anchor
+ assert html.index('id="layer-1"')<html.index('id="viz-foundation-layers"'), 'definitions must precede the rollup diagram'
+ assert html.count('<dt>')==9
+ assert '00-introduction.md' in html
+ assert 'href="#lightning-definition"' in html and 'href="#lightning"' in html
+ assert 'diagrams.css?v=' in html
+ rows=lessons('scaling',lang)
+ assert rows[0][0]=='l1-l2' and rows[0][5] is None
+ assert all(x in html for x in ('Rollup','Lightning','Validium','L1','L2'))
+print('PASS: nine EN/中文 scaling definitions, direct links, BOLT source and definitions-before-diagram placement')

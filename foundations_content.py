@@ -16,10 +16,13 @@ def helpers(lang):
     code=lambda s:'<pre><code>'+escape(s.strip())+'</code></pre>'
     return t,p,table,code
 
-def layer_definition(lang):
+def layer_definition(lang,detailed=False):
     t,p,table,code=helpers(lang)
     body=p(t('<strong>Layer 1 (L1)</strong> is the base blockchain: its nodes validate blocks and state transitions under its own protocol and consensus. Bitcoin and Ethereum mainnet are examples. Execution/consensus clients are components of Ethereum L1, not L1 versus L2.', '<strong>Layer 1（L1）</strong>是基础区块链：节点依据自身协议与共识验证区块和状态转换。Bitcoin、Ethereum 主网是例子。Ethereum 的执行 / 共识客户端是 L1 内部组件，不是 L1 / L2 的区别。'),
     t('<strong>Layer 2 (L2)</strong> moves some execution or repeated updates off the base chain while using L1-enforced settlement or dispute rules. This site uses the security-derived meaning: a faster connected chain is not automatically L2. A rollup is not simply a hash periodically posted to L1.', '<strong>Layer 2（L2）</strong>把部分执行或高频状态更新移出基础链，同时利用 L1 强制执行的结算或争议规则。本站采用强调安全来源的定义：连接主链的快链不自动是 L2；Rollup 也不是定期往 L1 放一个哈希就算完成。'))
+    if detailed:
+        from scaling_terms import definitions
+        body=definitions(lang)
     body+=table([t('Design','设计'),t('What L1 enforces','L1 强制执行什么'),t('Additional conditions','额外条件')],[
     ('L1',t('Its own validity, ordering and consensus','自身有效性、排序与共识'),t('Base-chain security and availability assumptions','基础链的安全与可用性假设')),
     ('Rollup',t('State commitments with fault/validity proof rules and an exit mechanism','状态承诺、欺诈 / 有效性证明规则及退出机制'),t('L1 data publication, working proof paths; inspect upgrades, sequencer failure and censorship exits','向 L1 发布数据、可工作的证明路径；检查升级权、排序器故障与抗审查退出')),
@@ -27,6 +30,10 @@ def layer_definition(lang):
     ('Sidechain',t('Usually bridge rules, not independent-chain execution correctness','通常是桥规则，而不是独立链执行正确性'),t('Has its own consensus; EVM compatibility does not imply Ethereum security inheritance','具有自身共识；EVM 兼容不等于继承 Ethereum 安全')),
     ('Validium',t('Validity proof checks, but not L1 availability of the execution data','验证有效性证明，但执行数据不由 L1 提供可用性保障'),t('External data availability can prevent reconstruction / exits; not equivalent to a rollup','外部数据可用性可能阻碍重建 / 退出，不能等同于 Rollup'))])
     body+=p(t('For an Ethereum rollup, separate <em>sequencer acknowledgement → data included on L1 → proof/challenge conditions satisfied → L1 finality / withdrawal eligibility</em>. These are different milestones, not a universal fixed ordering of UI labels. Validity proofs do not automatically provide privacy; “L2” does not remove bridge-contract or upgrade-key risk.', '对 Ethereum Rollup，应区分<em>排序器确认 → 数据进入 L1 → 证明 / 挑战条件满足 → L1 最终性 / 可提款</em>等里程碑；它们不是所有产品界面都采用的固定标签顺序。有效性证明不自动提供隐私，“L2”也不会消除桥合约或升级密钥风险。'))
+    if detailed:
+        from foundations_diagrams import diagram
+        body+=diagram('foundation-layers',lang)
+        return ('l1-l2',t('Start with definitions: L1, L2 and Lightning','先看定义：L1、L2 与闪电网络'),t('Distinguish base chains, scaling protocols, channel networks and bridges.','区分基础链、扩容协议、通道网络与跨链桥。'),body,('scaling','bolt0','bolt2','bridges'),None)
     return ('l1-l2',t('L1 and L2: identify the source of security','L1 与 L2：先看安全从哪里来'),t('A settlement relationship, not a software-stack or speed label.','这是结算与安全关系，不是软件分层或速度标签。'),body,('scaling','bolt2'),'foundation-layers')
 
 def augment(rows,lang):

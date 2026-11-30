@@ -76,3 +76,15 @@ commitments, tamper linkage and Fabric DataHash. Each formula states its scope;
 the teaching hash chain is not presented as Bitcoin/Ethereum serialization.
 No external math renderer or CDN is needed. The first formula’s last digest
 is fixed-width; variable structured inputs still need unambiguous encoding.
+
+## Scaling terminology · 30 November 2026
+
+The opening of `scaling.html#l1-l2` now presents nine explicit definitions before
+the technical diagram: L1, L2, rollup, payment channel, Lightning Network,
+sidechain, validium, cross-chain bridge and data availability. `scaling_terms.py`
+keeps the bilingual text together. Each definition has its own stable anchor;
+`#lightning-definition` is distinct from the existing `#lightning` implementation
+section. BOLT #0 was added to the primary-resource directory. The existing short
+L1/L2 comparison in Foundations is retained rather than duplicating the full
+glossary. The atlas uses a security-derived L2 definition, includes channels,
+and does not equate every fast bridged chain with a rollup.

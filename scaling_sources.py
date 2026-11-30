@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 # Primary protocol specifications, implementation guides and dated announcements.
 TOOLS=[
+('bolt0','BOLT #0 · Lightning introduction and glossary','https://github.com/lightning/bolts/blob/master/00-introduction.md','scaling','Read the definitions of channel, commitment and routed payment.','阅读通道、承诺及路由支付的定义。','Lightning is an off-chain Bitcoin transfer protocol, not a separate globally agreed blockchain.','闪电网络是链下 Bitcoin 转移协议，不是另一条全网一致的区块链。'),
 ('optimistic','Ethereum · optimistic rollups','https://ethereum.org/en/developers/docs/scaling/optimistic-rollups/','scaling','Understand fault proofs and the challenge path','理解故障证明及挑战路径','Architecture overview; actual timing, permissions and contracts depend on the deployment.','架构概述；具体时间、权限及合约依部署而异。'),
 ('validity','Ethereum · validity-proof rollups','https://ethereum.org/en/developers/docs/scaling/zk-rollups/','scaling','Separate proof validity from privacy and data availability','区分证明有效性、隐私与数据可用性','A valid state transition does not by itself establish an available exit path.','有效状态转换本身不建立可用退出路径。'),
 ('eip4844','EIP-4844 · blob transactions','https://eips.ethereum.org/EIPS/eip-4844','standards','Inspect blob commitments and a separate fee market','观察 Blob 承诺及独立费用市场','Blob data is temporary availability data, not EVM-readable permanent storage.','Blob 提供临时可用数据，不是 EVM 可读取的永久存储。'),

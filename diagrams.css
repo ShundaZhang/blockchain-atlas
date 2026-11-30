@@ -48,3 +48,12 @@
 #quickstart>h3{margin:38px 0 16px;line-height:1.5}
 @media(max-width:600px){.foundation-equation{padding:15px 14px}.equation-scroll math{font-size:1.2rem}.primer-peers{grid-template-columns:1fr}.primer-balance strong{font-size:32px}}
 .foundation-equation,#quickstart>h3{scroll-margin-top:220px}
+
+.scaling-definitions{display:grid;gap:15px;margin:24px 0}
+.scaling-definitions>div{background:#fff;border:1px solid #b9cdca;border-left:4px solid #21776d;border-radius:8px;padding:18px 22px;scroll-margin-top:220px;min-width:0}
+.scaling-definitions dt{font-weight:750;font-size:19px;line-height:1.5;color:#22374a;margin-bottom:9px}
+.scaling-definitions dd{margin:0;font-size:17px;line-height:1.85;overflow-wrap:anywhere}
+.scaling-term-links{margin:20px 0}
+@media(max-width:600px){.scaling-definitions>div{padding:16px}.scaling-definitions dt{font-size:18px}.scaling-definitions dd{font-size:16px}}
+.scaling-term-links a{color:#17677b;border-color:#829caf;background:#fff}
+.scaling-term-links a:hover,.scaling-term-links a:focus-visible{color:#fff;background:#17677b;border-color:#17677b}
