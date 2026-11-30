@@ -91,4 +91,8 @@ commitment = SHA256(domain_tag || encode(items))''')+
     layers=layer_definition(lang)
     suffix='.zh' if lang=='zh' else ''
     layers=(*layers[:3],layers[3]+p('<a href="scaling'+suffix+'.html#l1-l2">'+t('Continue with L1/L2 classification and rollup mechanics','继续阅读 L1 / L2 分类及 Rollup 机制')+'</a>'),*layers[4:])
-    return [rows[0],*extra,rows[1],layers,rows[2]]
+    from primer_content import primer
+    from primer_math import deep_equations
+    formulae=deep_equations(lang)
+    extra=[(a,b,c,formulae.get(a,'')+d,refs,viz) for a,b,c,d,refs,viz in extra]
+    return [primer(lang),rows[0],*extra,rows[1],layers,rows[2]]

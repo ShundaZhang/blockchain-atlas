@@ -4,7 +4,7 @@ from content import DESCRIPTIONS
 from catalog import TOOLS,GROUPS
 import zipfile
 from pq_coin_project import project_overview, project_section, project_pointer
-DIAGRAM_COUNT=sum(bool(row[5]) for page in PAGES for row in chapter(page,'en'))
+DIAGRAM_COUNT=sum(((diagram(row[5],'en') if row[5] else '')+row[3]).count('<figure') for page in PAGES for row in chapter(page,'en'))
 
 def overview(lang):
     t=lambda en,zh:pick(lang,en,zh)

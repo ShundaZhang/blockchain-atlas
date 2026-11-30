@@ -34,3 +34,17 @@
 .foundation-tree{display:block;width:100%;min-width:760px;height:auto}
 .foundation-steps li{margin:16px 0;line-height:1.85}
 #fabric-datahash p{overflow-wrap:anywhere}
+
+/* Equations are native MathML, with a local scroll region on narrow screens. */
+.foundation-equation{background:#fff;border:1px solid #b9cdca;border-left:4px solid #21776d;border-radius:9px;margin:22px 0;padding:18px 22px;min-width:0}
+.equation-label{font-weight:650;font-size:16px;color:#22374a;line-height:1.6}
+.equation-scroll{overflow-x:auto;max-width:100%;padding:12px 2px;margin:8px 0}
+.equation-scroll math{font-family:"STIX Two Math","Cambria Math",math;font-size:1.35rem;min-width:max-content;margin:0 auto}
+.foundation-equation>p{font-size:15px;line-height:1.8;color:#4e6472;margin:8px 0 0;overflow-wrap:anywhere}
+.equation-scroll:focus-visible{outline:2px solid #21776d;outline-offset:3px}
+.primer-peers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.primer-peers .viz-node{padding:12px 8px;text-align:center}
+.primer-balance{display:grid;grid-template-columns:1fr 1fr;gap:10px}.primer-balance>span{padding:12px;background:#fff;border-radius:7px;border:1px solid #b9cdca;text-align:center;font-size:18px}.primer-balance strong{display:block;font-size:36px;line-height:1.5;font-variant-numeric:tabular-nums}
+.primer-pillars h4{margin:8px 0;font-size:19px}.primer-pillars p{font-size:16px}
+#quickstart>h3{margin:38px 0 16px;line-height:1.5}
+@media(max-width:600px){.foundation-equation{padding:15px 14px}.equation-scroll math{font-size:1.2rem}.primer-peers{grid-template-columns:1fr}.primer-balance strong{font-size:32px}}
+.foundation-equation,#quickstart>h3{scroll-margin-top:220px}

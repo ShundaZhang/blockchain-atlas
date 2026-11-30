@@ -31,8 +31,8 @@ class Page(HTMLParser):
   if tag=='figure':self.figures+=1
 for suffix in ('','.zh'):
  text=(ROOT/f'foundations{suffix}.html').read_text();p=Page();p.feed(text)
- for anchor in ('state','chain-merkle','merkle-proof','onchain-flow','tamper-resistance','fabric-datahash','layers','l1-l2','tradeoffs'):assert anchor in p.ids
- assert p.figures==7
+ for anchor in ('quickstart','why-a-chain','a-transfer','what-changes','why-trusted','onchain-truth','state','chain-merkle','merkle-proof','onchain-flow','tamper-resistance','fabric-datahash','layers','l1-l2','tradeoffs'):assert anchor in p.ids
+ assert p.figures==11
  for required in ('CVE-2023-46132','2.2.14','2.5.5','640',FABRIC_COMMIT,'stateRoot'):
   assert required in text,required
  svg=text[text.index('<svg class="foundation-tree"'):text.index('</svg>',text.index('<svg class="foundation-tree"'))+6]
@@ -42,4 +42,35 @@ for suffix in ('','.zh'):
  assert f'scaling{suffix}.html#l1-l2' in text
  assert 'Validium' in scaling and 'Sidechain' in scaling and 'Lightning' in scaling
  for forbidden in ('/Users/','/var/folders/','chatgpt-conversation://'):assert forbidden not in text+scaling
-print('PASS: EN/中文 anchors, seven foundations figures, SVG integrity, L1/L2 links and scope labels')
+print('PASS: EN/中文 anchors, eleven foundations figures, SVG integrity, L1/L2 links and scope labels')
+
+# Native MathML must remain structurally valid and correctly scoped.
+import re
+for suffix in ('','.zh'):
+ html=(ROOT/f'foundations{suffix}.html').read_text()
+ maths=re.findall(r'<math\b.*?</math>',html,re.S)
+ assert len(maths)==13,(suffix,len(maths))
+ for markup in maths:
+  tree=ET.fromstring(markup)
+  assert tree.attrib.get('aria-label')
+  assert tree.attrib['display']=='block'
+ assert 'diagrams.css?v=' in html
+ assert all(f'id="{name}"' in html for name in ('eq-simple-chain','eq-balances','eq-state-transition','eq-append-history','eq-sign-request','eq-verify-request','eq-file-anchor','eq-header','eq-header-hash','eq-merkle-leaf','eq-merkle-root','eq-tamper','eq-fabric-datahash'))
+ assert 'MathJax' not in html and 'katex' not in html
+ leaf_markup=html[html.index('id="eq-merkle-leaf"'):html.index('id="eq-merkle-root"')]
+ assert '<mo>,</mo>' not in leaf_markup, 'concatenation is not a comma-separated function argument list'
+ assert len(re.findall('Continue with the proposed block|接着处理提议区块',html))==1
+assert 1000-100==900 and 0+100==100
+# Run the exact simple-chain formula over public toy data, then alter its first record.
+def chain(data):
+ prev=bytes(32);result=[]
+ for item in data:
+  prev=H(item+prev);result.append(prev)
+ return result
+old=chain([b'A pays B 100',b'next block'])
+new=chain([b'A pays B 900',b'next block'])
+assert old[0]!=new[0] and old[1]!=new[1]
+assert H(b'next block'+new[0])!=old[1]  # the retained next block no longer matches
+file=b'public teaching report';digest=H(file)
+assert H(file)==digest and H(file+b' altered')!=digest
+print('PASS: 13 accessible native MathML formulas/language; toy balances, chain changes and file-anchor comparisons')

@@ -14,7 +14,7 @@ Independent bilingual learning website, default English, with an EN / 中文 swi
 - DeFi AMMs/lending, oracles, applications and security
 - One integrated Scaling & Cross-chain chapter: Ethereum L2/fault and validity proofs, blobs/PeerDAS, implementation paths, Bitcoin Lightning channels/HTLCs/liquidity/recovery and a local Polar regtest guide
 - Bridges, cross-chain intents, ERC-4337/EIP-7702 smart wallets, BOLT 12/splicing and Taproot Assets, with a dated deployed-versus-planned Web3 snapshot
-- 28 original bilingual diagram placements, 3 local browser labs and 2 runnable contract examples
+- 32 original bilingual diagram placements, 3 local browser labs and 2 runnable contract examples
 - Source-linked lessons and a searchable primary-resource directory
 
 No live prices, wallet connection, token sale or real-fund transaction is included. Browser labs do not upload or persist exercise inputs; only the selected language is stored locally. The hash lab is a SHA-256 teaching model, not Bitcoin/Ethereum consensus. The AMM lab is a floating-point v2-style illustration.
@@ -62,3 +62,17 @@ issue, not a SHA-256 collision. Domain-separated four-leaf teaching hashes are
 not represented as Bitcoin consensus. `check-foundations.py` exercises proofs,
 modified data, sibling ordering and count/length framing, without a node or
 financial transaction. This targeted review does not re-date all other lessons.
+
+
+## Plain-language primer and equations · 30 November 2026
+
+`foundations.html#quickstart` (and its Chinese equivalent) now starts with the
+shared-ledger explanation, a simple chain, a transfer flow and before/after
+balances. `primer_content.py` and `primer_diagrams.py` keep the bilingual lesson
+and four original diagrams together. `primer_math.py` renders native MathML
+with local overflow regions: toy chain hashing, state transition, append-only
+normal extension, balances, signing/verification, file anchoring, header/Merkle
+commitments, tamper linkage and Fabric DataHash. Each formula states its scope;
+the teaching hash chain is not presented as Bitcoin/Ethereum serialization.
+No external math renderer or CDN is needed. The first formula’s last digest
+is fixed-width; variable structured inputs still need unambiguous encoding.
